@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Primeiro Museu | Arte para pintar e imprimir</title>
+<meta name="description" content="Descubra Van Gogh, Monet, Hokusai e outros artistas com seu filho. Experimente a pintura por números e baixe uma ficha grátis. Planos a partir de R$ 10.">
+<meta name="theme-color" content="#fff9ec">
+<link rel="icon" href="img/museu.svg">
+<link rel="stylesheet" href="estilo.css">
+<script defer src="museu-meta.js?v=4"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-7 2zM14 5l5 5M4 15l5 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 6 5 9 9 11 4-2 9-5 9-11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="spark" viewBox="0 0 40 44"><path d="M18 1Q21 0 22 5C24 17 27 18 38 20Q42 22 37 24C25 26 23 30 21 41Q19 46 17 41C15 29 13 27 2 24Q-2 21 3 20C14 17 15 15 18 1Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="logo" href="#inicio"><img src="img/museu.svg" width="53" height="51" alt=""><span>Meu Primeiro<b>Museu</b></span></a>
+<nav aria-label="Menu"><a href="#galeria">As obras</a><a href="#pintar">Experimente</a><a href="#extras">Bônus</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="navbuy" href="#planos">Ver planos</a>
+</div></header>
+<main id="inicio">
+<section class="wrap hero">
+<div class="headline"><div class="label"><svg class="spark"><use href="#spark"/></svg> Arte para crianças de 4 a 10 anos</div>
+<h1>E se seu filho<br>reconhecesse<br>um <em>Van Gogh?<svg viewBox="0 0 390 27" preserveAspectRatio="none" aria-hidden="true"><path d="M3 19Q100 -1 259 4L246 1Q353 4 388 14L380 15 385 19Q184 7 4 27L18 21Z"/></svg></em></h1></div>
+<div class="hero-art"><picture><source media="(max-width: 650px)" srcset="img/vincent-mobile.webp"><img fetchpriority="high" src="img/vincent.webp" width="1293" height="1217" alt="Van Gogh segurando A noite estrelada, ao lado de um vaso de girassóis e lápis de cor."></picture><svg class="spark b1"><use href="#spark"/></svg><svg class="spark b2"><use href="#spark"/></svg></div>
+<div class="hero-copy"><p>Transforme uma tarde em casa num passeio pelo museu. São <strong>até 120 obras para colorir por números</strong> e histórias para descobrir juntos, no papel ou na tela.</p>
+<div class="actions"><a class="cta" href="#planos">Quero começar por R$ 10</a><a class="try" href="#pintar"><svg class="icon"><use href="#pencil"/></svg>Testar grátis</a></div>
+<div class="micro"><svg class="icon"><use href="#shield"/></svg> 7 dias de garantia <i></i> Pagamento único</div></div>
+</section>
+<section id="galeria" aria-label="Galeria de obras">
+<svg class="wave" viewBox="0 0 1440 53" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23C270 86 461 -22 754 20S1162 65 1440 5V53H0Z"/></svg>
+<div class="wrap gallerytitle"><h2>Uma espiada no acervo</h2><div class="controls"><button class="link" id="all">Ver as 120 obras</button><button class="circle" title="Pausar galeria" aria-label="Pausar galeria" id="pause"><svg class="icon"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button></div></div>
+<div class="track"><div id="belt"></div></div>
+<p class="legend">Toque em uma ilustração para ver de perto.</p>
+</section>
+<section class="wrap demo" id="pintar">
+<div class="demohead"><div class="label">Uma obra para testar</div>
+<h2>Vamos pintar o <em>monte Fuji?</em></h2>
+<p>Escolha um lápis e toque no número correspondente. Experimente com o vermelho na montanha.</p></div>
+<div class="desk">
+<div class="paper"><span class="tape"></span><div class="paperhead"><b>Fuji vermelho</b><span>Hokusai</span></div>
+<canvas id="art" width="760" height="760" aria-label="Pintura por números do monte Fuji. Use Tab para acessar os espaços com o teclado."></canvas><div id="altpaint" class="sr"></div>
+<div class="paperfoot"><span id="progress">0 de 10 espaços</span><button id="reset">Recomeçar</button></div></div></div>
+<div class="tools"><div id="palette" aria-label="Cores"></div>
+<div id="hint" role="status">A cor 1 já está selecionada.</div>
+<div class="story"><img alt="Exemplo da pintura pronta" src="img/5.png"><div><b>Por que o Fuji é vermelho?</b><p>Em certas manhãs, a luz faz a encosta do monte Fuji parecer vermelha. Hokusai guardou essa mudança de cor numa gravura da sua série sobre a montanha.</p></div></div>
+<a class="try" href="A-Noite-Estrelada.pdf" download="A-Noite-Estrelada.pdf"><svg class="icon"><use href="#down"/></svg>Baixar ficha grátis de Van Gogh</a></div>
+</section>
+<section class="inside"><div class="wrap layout">
+<div class="sheet"><button id="sheet" aria-label="Ampliar a ficha A noite estrelada"><img src="img/atividade.webp" alt="Ficha real com o desenho de A noite estrelada para colorir por números"><span>Ampliar ficha</span></button></div>
+<div><div class="label">Do papel à tela</div><h2>Um quadro, duas formas de brincar</h2>
+<h3>Com lápis de cor</h3><p>Imprima uma ficha em papel A4. Cada número indica uma cor. Depois da pintura, leia a história e brinque de encontrar um detalhe no desenho.</p>
+<h3>Com um toque na tela</h3><p>No Premium, seu filho pode explorar 10 salas, ouvir histórias com a voz do aparelho, salvar pinturas e jogar um quiz de 10 perguntas.</p>
+<a class="cta sun" href="#planos">Conhecer os planos</a></div></div></section>
+<section class="wrap extras" id="extras"><div class="label">Incluídos no Premium</div><h2>A brincadeira continua <em>em família</em></h2><p>Escolham o próximo quadro, montem um jogo e preparem a primeira exposição da casa.</p>
+<div class="bonus">
+<article><div><img src="img/calendario.webp" alt="Calendário de atividades"><img src="img/passaporte.webp" alt="Passaporte para marcar as pinturas"></div><h3>30 dias de descobertas</h3><p>Um calendário com sugestões para cada dia e um passaporte para marcar as 120 obras.</p></article>
+<article><div><img src="img/memoria.webp" alt="Cartas ilustradas para recortar"><img src="img/puzzle.webp" alt="Quebra-cabeça ilustrado"></div><h3>Jogos para recortar</h3><p>Encontre os 16 pares no jogo da memória e monte seis quebra-cabeças com 4, 9 ou 16 peças.</p></article>
+<article><div><img src="img/guia.webp" alt="Guia de atividades da turma"><img src="img/certificado.webp" alt="Certificado para preencher"></div><h3>Galeria em casa ou na escola</h3><p>Convites, plaquinhas, caderno de visitas e certificado. Para os professores, três planos de aula.</p></article>
+</div></section>
+<section id="planos"><div class="wrap"><div class="label">Pagamento único, sem mensalidade</div><h2>Qual plano combina com <em>sua família?</em></h2>
+<div class="pricing">
+<article class="premium"><span class="flag">Coleção completa</span><h3>Premium</h3><p>Para pintar no papel e na tela</p><strong class="price"><small>R$</small> 27</strong>
+<ul><li>120 atividades em PDF para imprimir</li><li>Histórias e biografias de 33 artistas</li><li>Biblioteca digital com 10 salas</li><li>Pintura interativa, narração e quiz</li><li>Ateliê em Família com jogos e exposição</li><li>Guia da Turma e certificado</li></ul>
+<a class="cta" data-plan="premium" href="https://pay.vopax.com.br/c/52356cc1-5003-4607-a9ee-c04a064da420">Quero as 120 obras</a></article>
+<article><h3>Básico</h3><p>Para começar no papel</p><strong class="price"><small>R$</small> 10</strong>
+<ul><li>30 atividades em PDF para imprimir</li><li>Paletas de cores numeradas</li><li>Histórias e perguntas sobre as obras</li><li>Guia dos artistas da seleção</li></ul>
+<p class="fine">Esta opção inclui apenas o livro digital em PDF.</p>
+<a class="navbuy" data-plan="basico" href="https://pay.vopax.com.br/c/4bb1c4ca-8b4b-482f-843b-142ce0acd5e9">Quero as 30 obras</a></article></div>
+<p class="assure"><svg class="icon"><use href="#shield"/></svg><strong>7 dias de garantia nos dois planos.</strong> Produto digital, sem envio físico.</p>
+</div></section>
+<section id="duvidas" class="wrap faq"><h2>Dúvidas frequentes</h2>
+<details><summary>Preciso de impressora em casa?</summary><p>Você pode levar o PDF a uma gráfica ou papelaria e imprimir só a ficha que quiser. O Premium também permite pintar pelo navegador, sem imprimir.</p></details>
+<details><summary>Qual é a idade recomendada?</summary><p>O material foi pensado para crianças dos 4 aos 10 anos. Com as menores, comece pelas áreas grandes e ajude a escolher os lápis. Para os maiores, procure os desenhos com mais detalhes. Um adulto deve cuidar dos recortes.</p></details>
+<details><summary>São reproduções exatas dos quadros?</summary><p>As atividades são releituras ilustradas. As formas e as cores foram simplificadas para facilitar a pintura. Cada ficha traz uma referência colorida, o artista e uma história curta.</p></details>
+<details><summary>Como funciona a biblioteca digital?</summary><p>Abra o arquivo da biblioteca do Premium em um navegador compatível, como Chrome ou Edge. A narração depende das vozes em português disponíveis no aparelho. Salve a pintura antes de fechar a página.</p></details>
+<details><summary>O que recebo depois da compra?</summary><p>O Básico inclui um livro em PDF. O Premium reúne o livro completo, a biblioteca interativa e os bônus em um arquivo ZIP. Basta extrair a pasta antes de abrir os materiais. Nenhum item é enviado pelo correio.</p></details>
+<details><summary>Como funciona a garantia?</summary><p>Se mudar de ideia em até 7 dias após a compra, você pode pedir o reembolso pelo canal de atendimento indicado no comprovante do pedido.</p></details>
+<a class="cta" href="#planos">Escolher meu plano</a></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#inicio"><img src="img/museu.svg" width="48" height="46" alt=""><span>Meu Primeiro<b>Museu</b></span></a><span>Meu Primeiro Museu © 2026</span><a href="#inicio">Voltar ao início</a></div></footer>
+<a id="fixed" href="#planos" hidden>Ver planos <b>a partir de R$ 10</b></a>
+<dialog id="pop" aria-labelledby="popTitle"><div class="dialogHead"><h2 id="popTitle"></h2><button id="close" class="circle" aria-label="Fechar"><svg class="icon"><use href="#cross"/></svg></button></div><div id="content"></div></dialog>
+<dialog id="oferta" aria-labelledby="titulo-oferta"><div class="dialogHead"><h2 id="titulo-oferta">Leve as 120 obras por R$ 19,90</h2><button type="button" class="circle" aria-label="Fechar"><svg class="icon"><use href="#cross"/></svg></button></div><div style="text-align:center;padding:16px"><img style="margin:auto" src="img/1.png" alt="A noite estrelada" width="132" height="132"><p style="margin:12px 0 17px">Por R$ 9,90 a mais que o Básico, leve o Premium com todas as fichas, pintura digital, quiz e bônus.</p><a class="cta" data-plan="especial" href="https://pay.vopax.com.br/c/5e2c38af-8fd1-46d1-8c15-93e2d386d4fb">Quero o Premium por R$ 19,90</a><a class="link" style="display:block;margin:22px auto 0" id="basic" href="https://pay.vopax.com.br/c/4bb1c4ca-8b4b-482f-843b-142ce0acd5e9">Continuar com o Básico por R$ 10</a></div></dialog>
+<script src="config.js?v=4"></script><script src="obras.js"></script><script src="pagina.js?v=4"></script></body></html>
+

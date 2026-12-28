@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   if (!/^application\/json\b/i.test(h['content-type'] || '') || +h['content-length'] > 1600) return finish(400);
   const {id, click} = req.body || {};
   if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(String(id)) || typeof id !== 'string') return finish(400);
-  const token = process.env.META_ACCESS_TOKEN;
+  const token = process.env.META_ACCESS_TOKEN?.trim();
   if (!token) return finish(503);
   const user_data = {client_user_agent: (h['user-agent'] || '').slice(0, 500)};
   const ip = (h['x-vercel-forwarded-for'] || h['x-forwarded-for'] || '').split(',')[0].trim();
@@ -34,6 +34,7 @@ module.exports = async (req, res) => {
     });
     const ok = r.ok && (await r.json()).events_received === 2;
     if (!ok) console.error('Meta não confirmou os dois eventos. HTTP', r.status);
+    if (ok) res.setHeader('X-Museu-Events','2');
     return finish(ok ? 204 : 502);
   } catch { return finish(502); }
 };
