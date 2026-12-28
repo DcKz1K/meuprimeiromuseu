@@ -1,0 +1,15 @@
+MEU PRIMEIRO MUSEU  |  Página de vendas
+
+1. Extraia o ZIP. Abra index.html no Chrome ou no Edge para ver a página.
+
+2. Abra config.js no Bloco de Notas. Cole os links de pagamento do Meu Primeiro Museu entre as aspas vazias e salve. Cada link deve começar com https://.
+   basico     R$ 10,00    Livro em PDF com 30 obras
+   premium    R$ 27,00    Coleção completa com 120 obras
+   especial   R$ 19,90    A mesma coleção Premium, oferecida ao clicar no Básico
+O visitante pode recusar a oferta especial e seguir com o Básico. Se o Básico estiver conectado sem um link especial, o visitante vai direto ao pagamento do Básico. Os links vazios não recebem pedidos.
+
+3. Na Vopax, associe o livro de 30 obras ao Básico. Associe o pacote Premium com os bônus tanto ao Premium quanto à oferta especial. Confira os preços e a garantia de 7 dias. Não coloque o livro pago ou o ZIP do produto neste site.
+
+4. Use um repositório novo no GitHub. Envie o conteúdo extraído, inclusive a pasta img, com o index.html na raiz. Não envie o ZIP fechado. Na Vercel, importe esse repositório como site estático, opção Other, sem comando de build.
+
+5. Confira no celular se os três botões abrem os produtos e valores corretos antes de anunciar. A página repassa os parâmetros de campanha (utm_*, src, sck, fbclid e gclid) para os links de checkout configurados. Não inclui Pixel, API da Meta, UTMify ou processamento de pagamentos próprio.
