@@ -10,14 +10,30 @@ dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.g
 const icon=n=>'<svg class="icon" aria-hidden="true"><use href="#'+n+'"/></svg>';
 const pdf='<a class="try" href="A-Noite-Estrelada.pdf" download="A-Noite-Estrelada.pdf">'+icon('down')+'Baixar ficha grátis de Van Gogh</a>';
 $('sheet').onclick=()=>show('A noite estrelada','<img src="img/atividade.webp" alt="Ficha de pintura por números">'+pdf);
-const list=[1,2,4,10,22,5,3,11,7,16,25,12,6,9];
+const rows=[
+ [1,2,4,10,22,5,3,11,7],
+ [23,12,6,16,13,9,49,24,17],
+ [25,14,8,20,29,18,44,36,28]
+];
 function thumb(i){return '<img width="210" height="210" src="'+thumbs[i]+'" alt=""><b>'+obras[i-1][0]+'</b>'}
-belt.innerHTML=[0,1].map(k=>'<div class="roll"'+(k?' aria-hidden="true"':'')+'>'+list.map((i,n)=>'<button class="tile" data-art="'+i+'" style="--rot:'+[-3,2,-1,3,-2,1,-2][n%7]+'deg"'+(k?' tabindex="-1"':'')+'>'+thumb(i)+'</button>').join('')+'</div>').join('');
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function toggle(){belt.classList.toggle('still',paused);belt.classList.toggle('running',!paused);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches;
+function buildRows(){
+ const tilt=[-2.4,1.6,-1,2.2,-1.8,1,-1.3,2,-1];
+ belt.innerHTML=rows.map((ids,row)=>{
+   const cards=ids.map((i,n)=>'<button type="button" class="tile" data-art="'+i+'" style="--rot:'+tilt[(n+row*2)%9]+'deg">'+thumb(i)+'</button>').join('');
+   const copy='<div class="roll" aria-hidden="true">'+cards.replaceAll('<button ','<button tabindex="-1" ')+'</div>';
+   return '<div class="lane"><div class="roll">'+cards+'</div>'+copy+copy+'</div>';
+ }).join('');
+}
+buildRows();
+function toggle(){
+ belt.classList.toggle('still',paused);belt.classList.toggle('running',!paused);
  const t=paused?'Reproduzir galeria':'Pausar galeria';$('pause').title=t;$('pause').setAttribute('aria-label',t);
- $('pause').innerHTML=paused?'<svg class="icon"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>':'<svg class="icon"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>'}
+ $('pause').innerHTML=paused?'<svg class="icon"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>':'<svg class="icon"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>';
+}
 toggle();$('pause').onclick=()=>{paused=!paused;toggle()};
+reduced.addEventListener('change',e=>{paused=e.matches;toggle()});
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function catalog(q='',scroll=0){
  show('As 120 obras do Premium','<input type="search" id="find" placeholder="Busque uma obra ou artista" aria-label="Buscar obra ou artista"><div class="catalog" id="grid"></div>',true);

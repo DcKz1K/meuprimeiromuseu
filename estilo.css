@@ -40,14 +40,23 @@ h1{white-space:nowrap}h1 em{white-space:nowrap;position:relative}h1 em svg{posit
 .gallerytitle{justify-content:space-between;gap:12px}.gallerytitle h2{font-size:clamp(2rem,3vw,2.75rem)}.controls{gap:22px;flex:none}
 .circle{width:42px;height:42px;justify-content:center;border:1px solid #20395250;border-radius:100%;background:#ffffff7a;flex:none}
 .circle:hover{background:white}.track{overflow:hidden;padding:32px 0 23px}
-#belt,.roll{display:flex;width:max-content;align-items:flex-start}
-#belt{animation:roll 62s linear infinite}
-#belt.still,#belt:focus-within{animation-play-state:paused}
-@media(hover:hover){#belt:hover{animation-play-state:paused}}
-@keyframes roll{to{transform:translateX(-50%)}}
-.tile{flex:none;display:block;background:white;width:clamp(154px,14.6vw,218px);padding:9px 9px 11px;box-shadow:0 4px 8px #19355617;border-radius:5px;margin:0 10px;transition:transform .2s;transform:rotate(var(--rot));text-align:center}
-.tile:hover{transform:translateY(-6px)}.tile img{width:100%;aspect-ratio:1;border-radius:3px}
-.tile b{display:block;font:bold 1rem/1.2 var(--ser);margin-top:11px;text-wrap:balance}
+
+#belt{--period:26s;--card:clamp(136px,11.1vw,184px);--gutter:9px;display:flex;flex-direction:column;gap:21px}
+.lane,.roll{display:flex;width:max-content;flex:none;align-items:stretch}
+.lane{animation:museum-roll var(--period) linear infinite;will-change:transform}
+.lane:nth-child(2){animation-direction:reverse;animation-delay:-4.7s}
+.lane:nth-child(3){animation-delay:-1.2s}
+@keyframes museum-roll{to{transform:translate3d(-33.3333333333%,0,0)}}
+#belt.still .lane,body:has(#pop[open]) .lane{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){#belt .lane:hover{animation-play-state:paused}}
+#belt .lane:has(:focus-visible){animation-play-state:paused}
+.tile{flex:none;display:flex;flex-direction:column;align-items:center;background:white;width:var(--card);padding:7px 7px 6px;box-shadow:0 4px 8px #19355617;border-radius:5px;margin:0 var(--gutter);transition:transform .2s;transform:rotate(var(--rot));text-align:center}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px)}
+.tile img{width:100%;height:auto;aspect-ratio:1;border-radius:3px}
+.tile b{display:grid;place-items:center;flex:1;min-height:2.35em;font:bold .95rem/1.1 var(--ser);margin-top:4px;text-wrap:balance}
+@media(min-width:2200px){#belt{--card:9vw;--period:33s}}
+@media(max-width:710px){#belt{--card:clamp(106px,29vw,133px);--gutter:6px;--period:19s;gap:14px}
+#belt .tile{padding:5px 5px 4px}#belt .tile b{font-size:.84rem;line-height:1.07;letter-spacing:-.018em;min-height:2.2em}}
 .legend{text-align:center;font-size:.94rem}
 .demo{display:grid;grid-template-columns:1fr 1fr;gap:0 8%;padding:99px 4%;align-items:center}
 .demohead{grid-area:1/2;align-self:end}.tools{align-self:start}.demohead p,.inside h2+p,.extras>p{font-size:1.13rem;margin-top:17px}
@@ -107,7 +116,7 @@ h1{font-size:clamp(2.35rem,10.5vw,3.55rem);line-height:1.02}
 .actions{align-items:center;gap:19px}.actions .cta{width:min(100%,365px);min-height:53px;font-size:1.065rem}
 .micro{margin:14px 0 0;justify-content:center;font-size:.82rem;gap:6px}
 #galeria{margin-top:25px;padding:22px 0}.wave{height:27px}.gallerytitle{flex-wrap:wrap;justify-content:center}.gallerytitle h2{width:100%;text-align:center;font-size:1.9rem}.controls{gap:15px}.circle{height:37px;width:37px}
-.track{padding:21px 0 18px}.tile{margin:0 7px;width:145px;padding:7px 7px 10px}.tile b{font-size:.94rem}
+.track{padding:21px 0 18px}
 .demo,.layout,.bonus,.pricing{display:flex;flex-direction:column}
 .demo,.extras,.faq,#planos{padding:55px 0}.demo{text-align:center}.demohead,.tools{width:100%}.demohead p,.extras>p{font-size:1.04rem;margin-top:14px}
 .desk{width:94%;max-width:380px;margin:36px 0 13px}.desk:before{inset:4% -2% 0}.paperhead b{font-size:1.2rem}.paperfoot{font-size:.86rem}
@@ -116,5 +125,5 @@ h1{font-size:clamp(2.35rem,10.5vw,3.55rem);line-height:1.02}
 .pricing{margin:36px auto 25px;max-width:425px}.pricing article{padding:30px 24px}.pricing ul{margin:13px 0}.pricing li{line-height:1.35}.assure{font-size:.94rem}.faq summary{font-size:1.035rem}footer>.wrap{flex-direction:column;gap:19px;padding-bottom:95px}
 #fixed:not([hidden]){display:flex;justify-content:center;gap:7px;position:fixed;left:5%;right:5%;bottom:calc(12px + env(safe-area-inset-bottom));padding:14px;background:var(--blue);color:#fff;box-shadow:0 5px 25px #10285344;border-radius:40px;z-index:5;font-size:1rem}#fixed b{color:#ffe597}
 .catalog{grid-template-columns:1fr 1fr}.dialogHead h2{font-size:1.45rem}#content{padding:6px 17px 21px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}#belt{animation-play-state:paused}#belt.running{animation-play-state:running}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
